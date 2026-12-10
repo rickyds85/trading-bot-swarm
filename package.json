@@ -1,0 +1,17 @@
+{
+  "name": "trading-bot-swarm",
+  "version": "0.1.0",
+  "description": "Backtest a catalog of named trading styles against Alpaca historical data and rank them by accuracy (win rate first, then return).",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "options": "node options.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "yahoo-finance2": "^4.0.6"
+  }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trading Style Backtester</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">◎</div>
+        <div>
+          <h1>Trading Style Backtester</h1>
+          <p class="sub">
+            <span id="styleCount">—</span> styles · Alpaca historical data · ranked by win rate
+          </p>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="runBtn" class="btn primary">Re-run Backtest</button>
+      </div>
+    </header>
+
+    <section class="panel" id="regimePanel" style="display:none">
+      <div class="panel-head">
+        <h2>Market regime</h2>
+        <span class="muted" id="regimeLabel"></span>
+      </div>
+      <div class="summary" id="regimeContent" style="margin-bottom:0"></div>
+    </section>
+
+    <section class="summary" id="summary"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Style ranking</h2>
+        <span class="muted">win rate first, then total return</span>
+      </div>
+      <div class="trades" id="rankTable"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Style detail <span class="muted" id="detailLabel"></span></h2>
+      </div>
+      <div id="detailPanel" class="best-empty">Click a style above to see its per-symbol breakdown.</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Recent trades</h2>
+        <span class="muted" id="dbLabel"></span>
+      </div>
+      <div id="dbTrades" class="trades"></div>
+    </section>
+
+    <footer id="statusBar"></footer>
+    <script src="/dashboard.js"></script>
+  </body>
+</html>
