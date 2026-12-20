@@ -17,6 +17,7 @@ export function buildIndicatorCache(dataset) {
     ema20: indicators.ema(closes, 20),
     ema50: indicators.ema(closes, 50),
     rsi: indicators.rsi(closes, 14),
+    rsi10: indicators.rsi(closes, 10),
     bollinger: bb,
     macd: indicators.macd(closes, 12, 26, 9),
     atr: indicators.atr(highs, lows, closes, 14),
@@ -49,7 +50,9 @@ export function backtestStyle(style, dataset, cache, config = CONFIG) {
 
     if (shares === 0) {
       if (style.enter(cache, i)) {
-        shares = cash / price; // fractional shares: fully deploy the account
+        const size = style.positionSize != null ? style.positionSize : 1;
+        const notional = cash * size; // deploy `positionSize` fraction of current equity
+        shares = notional / price;
         if (shares > 0) {
           cash -= shares * price;
           entryPrice = price;

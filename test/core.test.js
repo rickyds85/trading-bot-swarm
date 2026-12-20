@@ -85,6 +85,37 @@ test("buy & hold makes exactly one trade and closes at end of data", () => {
   assert.strictEqual(res.trades[0].reason, "end_of_data");
 });
 
+test("position sizing deploys a fraction of equity per trade", () => {
+  const ds = syntheticOHLC("SIZE", 200, 7);
+  const cache = buildIndicatorCache(ds);
+  const cfg = { initialCapital: 10000, warmupBars: 60 };
+
+  const makeStyle = (positionSize) => ({
+    id: "sizer",
+    name: "sizer",
+    category: "test",
+    enter: (c, i) => i === 60, // enter on the first post-warmup bar, hold to end
+    exit: () => false,
+    takeProfit: null,
+    stopLoss: null,
+    maxHold: null,
+    positionSize,
+  });
+
+  const full = backtestStyle(makeStyle(undefined), ds, cache, cfg);
+  const sized = backtestStyle(makeStyle(0.2), ds, cache, cfg);
+
+  assert.strictEqual(full.trades.length, 1);
+  assert.strictEqual(sized.trades.length, 1);
+
+  // Same entry/exit prices, so a 0.2 position size must scale shares (and pnl) by 0.2.
+  const fullNotional = full.trades[0].shares * full.trades[0].entryPrice;
+  const sizedNotional = sized.trades[0].shares * sized.trades[0].entryPrice;
+  assert.ok(Math.abs(fullNotional - 10000) < 1, "default deploys ~full equity");
+  assert.ok(Math.abs(sizedNotional - 2000) < 1, "positionSize 0.2 deploys ~20%");
+  assert.ok(Math.abs(sized.trades[0].shares - full.trades[0].shares * 0.2) < 1e-6);
+});
+
 test("aggregateStyleResults pools trades across symbols", () => {
   const ds1 = syntheticOHLC("A", 300, 1);
   const ds2 = syntheticOHLC("B", 300, 2);

@@ -85,6 +85,19 @@ export const STYLES = [
   },
 
   {
+    id: "rsi_reversion_hf",
+    name: "RSI Reversion (High-Freq)",
+    category: "mean-reversion",
+    desc: "Higher-frequency variant: buy when RSI(10) drops below 49; exit when it recovers above 50. 20% of equity per trade.",
+    enter: (c, i) => below(c.rsi10, 49, i),
+    exit: (c, i) => above(c.rsi10, 50, i),
+    takeProfit: 0.06,
+    stopLoss: 0.08,
+    maxHold: 40,
+    positionSize: 0.2,
+  },
+
+  {
     id: "rsi_momentum",
     name: "RSI Momentum",
     category: "momentum",
